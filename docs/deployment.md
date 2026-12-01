@@ -64,7 +64,10 @@ cd frontend && API_URL=http://127.0.0.1:8000 npm run dev
 
 ## 4. CI
 
-`.github/workflows/ci.yml` runs on every push and PR:
+`docs/ci/github-workflows-ci.yml` runs on every push and PR — copy it to
+`.github/workflows/ci.yml` to activate it. (It lives outside `.github/workflows/` because the
+GitHub App used to push from this workspace lacks the `workflows` scope; with a full-scope token
+or the GitHub UI you can move it back.)
 
 * **backend** — 29 tests, index build, evaluation gate (`--quick --gate` on PRs, full `--gate` on
   `main`), then boots the API and runs `scripts/smoke.py` against it.

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import logging
 import threading
 import time
 from collections import Counter, deque
@@ -15,6 +16,8 @@ from .rag.cache import SemanticCache
 from .rag.retrieve import Retriever
 from .rag.tables import TableStore
 from .rag.tracing import LangfuseExporter, Tracer
+
+logger = logging.getLogger("docpilot")
 
 
 class Metrics:
@@ -170,6 +173,11 @@ class AppState:
     def record_feedback(self, payload: dict) -> None:
         if not self.feedback_path:
             return
-        self.feedback_path.parent.mkdir(parents=True, exist_ok=True)
-        with self.feedback_path.open("a", encoding="utf-8") as handle:
-            handle.write(json.dumps(payload) + "\n")
+        # Serverless deploys have a read-only filesystem: feedback must never turn a user
+        # action into a 500, so a failed write is swallowed (and the trace still records it).
+        try:
+            self.feedback_path.parent.mkdir(parents=True, exist_ok=True)
+            with self.feedback_path.open("a", encoding="utf-8") as handle:
+                handle.write(json.dumps(payload) + "\n")
+        except OSError:
+            logger.info("feedback not persisted (read-only filesystem): %s", payload.get("verdict"))

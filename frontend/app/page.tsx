@@ -163,9 +163,20 @@ export default function WorkspacePage() {
         );
       } catch (exception) {
         if ((exception as Error)?.name === "AbortError") return;
-        clearTimers();
-        setError((exception as Error)?.message ?? "Request failed");
-        setPhase("error");
+        // Streaming can be unavailable behind some proxies/hosts; fall back to the buffered API.
+        try {
+          const payload = await api.query({ query: question, mode: selectedMode, use_cache: true });
+          setPassages(payload.passages);
+          finalAnswer.current = payload;
+          stepQueue.current.push(...payload.steps);
+          textQueue.current = payload.answer;
+          drainSteps();
+          drainText();
+        } catch (fallbackError) {
+          clearTimers();
+          setError((fallbackError as Error)?.message ?? "Request failed");
+          setPhase("error");
+        }
       }
     },
     [mode, clearTimers, drainSteps, drainText, finish],

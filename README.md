@@ -297,7 +297,7 @@ cd backend
 | piece | target | config |
 |---|---|---|
 | API | Render (Docker) | `render.yaml` → `backend/Dockerfile`, health check `/api/health` |
-| Web | Vercel | `frontend/vercel.json`; set `API_URL` to the Render URL (rewrites `/api/*`) |
+| Web | Vercel | `frontend/vercel.json`; set `API_URL` to the API URL (rewrites `/api/*`) |
 
 The API boots with no secrets. To switch to hosted generation, set `LLM_PROVIDER=openai` and
 `OPENAI_API_KEY` in the dashboard — the same code path, the same evaluation harness, and the cost
@@ -346,7 +346,8 @@ Corpus: <https://github.com/kubernetes/website> (CC BY 4.0). Numbers in this REA
   token/cost accounting, semantic-cache hit rate and model-routing mix, served through
   `/stats`, `/traces` and a live system dashboard.
 * Set up **CI quality gates**: 29 unit/API tests plus an evaluation gate that fails the build on
-  recall, refusal, citation or injection regressions versus a committed baseline.
+  recall, refusal, citation or injection regressions versus a committed baseline
+  (`docs/ci/github-workflows-ci.yml`).
 * Delivered a **Next.js 16 / Tailwind v4** interface with SSE token streaming, a staged pipeline
   view, a trace waterfall and an evaluation dashboard that renders the confidence intervals
   behind every claim.

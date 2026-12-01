@@ -59,6 +59,15 @@ export async function streamQuery(
   if (!res.ok || !res.body) {
     throw new Error(`${res.status} ${res.statusText}`);
   }
+  // A proxy or serverless host can return the JSON answer instead of a stream (e.g. buffered
+  // responses, unsupported streaming). Treat that as a non-streaming success rather than an error.
+  if ((res.headers.get("content-type") ?? "").includes("application/json")) {
+    const payload = (await res.json()) as Answer;
+    onEvent({ type: "passages", data: payload.passages });
+    onEvent({ type: "done", data: payload });
+    onEvent({ type: "end", data: { trace_id: payload.trace_id } });
+    return;
+  }
   const reader = res.body.getReader();
   const decoder = new TextDecoder();
   let buffer = "";
