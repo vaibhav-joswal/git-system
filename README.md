@@ -8,6 +8,9 @@ hybrid BM25 + dense search fused by RRF and re-ranked, answers with a tool-using
 enforces citations on every sentence, refuses when the evidence does not support an answer, and
 scores all of it against a 141-question golden set in CI.
 
+**Live:** [docpilot-sigma-sage.vercel.app](https://docpilot-sigma-sage.vercel.app) ·
+**API:** [docpilot-api-five.vercel.app/api/health](https://docpilot-api-five.vercel.app/api/health)
+
 Everything in this README is a measured number from a reproducible run
 (`python -m evals.run_eval`), including the results that are *not* flattering.
 
@@ -263,6 +266,12 @@ blocked/refused counts, cache hit rate, per-mode usage, token and cost totals.
 | `/system` | live health, index stats, latency/cost/cache panel, mode mix, and a trace waterfall (15 s refresh) |
 | `/corpus` | the documents behind every answer, with chunk and character counts |
 
+Every answer is also reachable as a plain GET, so a result can be linked or curled:
+
+```bash
+curl -s "https://docpilot-api-five.vercel.app/api/answer?q=What%20is%20a%20readiness%20probe%3F" | jq '.answer, .citations'
+```
+
 `LATENCY_SLO_MS=2500` with the offline composer measures **100% within SLO**; the SLO is sized
 for a hosted model, which is the deployment the routing/cost panels are built for.
 
@@ -294,10 +303,15 @@ cd backend
 
 ### Deploy
 
-| piece | target | config |
+Both halves are deployed on Vercel today: the API runs as a single Python function
+(`backend/api/index.py`, index built on cold start in ~8 s) and the web app as a Next.js project
+that proxies `/api/*` to it. The container path (`backend/Dockerfile` + `render.yaml`) is kept as
+the long-lived-process alternative — a warm index and no cold start.
+
+| piece | deployed at | also supported |
 |---|---|---|
-| API | Render (Docker) | `render.yaml` → `backend/Dockerfile`, health check `/api/health` |
-| Web | Vercel | `frontend/vercel.json`; set `API_URL` to the API URL (rewrites `/api/*`) |
+| API | Vercel Python function — `backend/api/index.py`, `backend/vercel.json` | Render (Docker) via `render.yaml` |
+| Web | Vercel Next.js — `frontend/vercel.json`, `API_URL` → API origin | any static/SSR host |
 
 The API boots with no secrets. To switch to hosted generation, set `LLM_PROVIDER=openai` and
 `OPENAI_API_KEY` in the dashboard — the same code path, the same evaluation harness, and the cost

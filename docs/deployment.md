@@ -1,12 +1,26 @@
 # Deployment
 
-Two deployables, no managed database, no vector service, no scheduler. Both configurations are
-committed, so a deploy is "connect the repo, set two variables".
+Two deployables, no managed database, no vector service, no scheduler.
 
 | piece | host | root | config |
 |---|---|---|---|
-| `backend/` | Render (Docker) | repository root | `render.yaml` + `backend/Dockerfile` |
 | `frontend/` | Vercel (Next.js) | `frontend` | `frontend/vercel.json` |
+| `backend/` | Vercel (Python function) — **current live deploy** | `backend` | `backend/vercel.json` + `backend/api/index.py` |
+| `backend/` | Render (Docker) — long-lived alternative | repository root | `render.yaml` + `backend/Dockerfile` |
+
+## 0. What is live
+
+* Web: <https://docpilot-sigma-sage.vercel.app> (project `docpilot`, root `frontend`)
+* API: <https://docpilot-api-five.vercel.app/api/health> (project `docpilot-api`, root `backend`)
+
+Both deploy from the `arena/39ea88ee-git-system` branch of `vaibhav-joswal/git-system`. The API
+function rebuilds the index on a cold start (~8 s) because the serverless filesystem is read-only
+apart from `/tmp`; everything else is identical to the container (`CORPUS_DIR`/`GOLDEN_PATH` still
+resolve inside the bundle, thanks to `includeFiles`).
+
+```
+GET  /api/answer?q=what+is+a+readiness+probe    # GET twin of POST /query, for links and smoke tests
+```
 
 ## 1. Backend → Render
 

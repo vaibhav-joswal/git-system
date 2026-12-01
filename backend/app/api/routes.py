@@ -151,6 +151,22 @@ def query(payload: QueryIn, request: Request, response: Response) -> dict:
     return answer.to_dict()
 
 
+@router.get("/answer")
+def answer_permalink(
+    request: Request,
+    response: Response,
+    q: str = Query(min_length=3, max_length=500, description="question"),
+    mode: str | None = Query(default=None, description="vector | bm25 | hybrid | hybrid_rerank"),
+    k: int | None = Query(default=None, ge=1, le=20),
+) -> dict:
+    """GET counterpart of ``POST /query``.
+
+    Exists so an answer can be linked, curled and smoke-tested without a client that speaks
+    POST — which is also how the deployed pipeline is verified from outside the browser.
+    """
+    return query(QueryIn(query=q, mode=mode, k=k, use_cache=True), request, response)
+
+
 def _sse(event: str, data: Any) -> str:
     return f"event: {event}\ndata: {json.dumps(data)}\n\n"
 
