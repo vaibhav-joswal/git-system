@@ -39,6 +39,13 @@ export type Answer = {
   steps: AgentStep[];
   guardrails: {
     input?: Record<string, unknown>;
+    evidence?: {
+      refuse?: boolean;
+      confidence?: number;
+      passage_coverage?: number;
+      sentence_coverage?: number;
+      reasons?: string[];
+    };
     output?: {
       citation?: { sentences: number; supported: number; support_rate: number; invalid_citations: number[] };
       pii_redactions?: Record<string, number>;

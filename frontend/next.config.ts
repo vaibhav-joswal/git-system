@@ -7,6 +7,9 @@ import type { NextConfig } from "next";
 const API_URL = process.env.API_URL ?? process.env.NEXT_PUBLIC_API_URL ?? "http://127.0.0.1:8000";
 
 const nextConfig: NextConfig = {
+  // Preview hosts proxy this dev server under *.e2b.app; without this, Next blocks their
+  // asset requests and the preview renders unstyled.
+  allowedDevOrigins: ["*.e2b.app", "*.arena.ai", "localhost", "127.0.0.1"],
   async rewrites() {
     return [
       {

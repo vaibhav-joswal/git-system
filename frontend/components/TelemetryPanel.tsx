@@ -22,6 +22,12 @@ export function TelemetryPanel({ answer }: { answer: Answer }) {
   const stageTotal = stages.reduce((sum, stage) => sum + (timings[stage] ?? 0), 0) || 1;
   const routed = answer.routing ?? {};
   const tiers = routed.tier ?? "—";
+  // The evidence gate is what decides between an answer and an honest refusal — show its inputs.
+  const gate = (answer.guardrails?.evidence ?? {}) as {
+    refuse?: boolean;
+    sentence_coverage?: number;
+    passage_coverage?: number;
+  };
 
   return (
     <div className="space-y-5">
@@ -42,6 +48,20 @@ export function TelemetryPanel({ answer }: { answer: Answer }) {
           </div>
         </div>
       </div>
+
+      {typeof gate.sentence_coverage === "number" && (
+        <div className="hairline-t pt-4">
+          <div className="mb-2 flex items-center justify-between">
+            <Label>Refusal gate</Label>
+            <Pill tone={gate.refuse ? "rose" : "mint"}>{gate.refuse ? "refused" : "answered"}</Pill>
+          </div>
+          <Row label="best sentence covers" value={pct(gate.sentence_coverage, 0)} />
+          <Row label="passage covers" value={pct(gate.passage_coverage ?? 0, 0)} />
+          <p className="mt-1.5 text-[10px] leading-snug text-[var(--fg-faint)]">
+            Two independent signals; either one below threshold refuses rather than guesses.
+          </p>
+        </div>
+      )}
 
       <div className="hairline-t pt-4">
         <div className="mb-2 flex items-center justify-between">
