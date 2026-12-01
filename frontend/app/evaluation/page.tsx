@@ -10,7 +10,7 @@ export default async function EvaluationPage() {
   try {
     const response = await fetch(`${API}/api/eval/latest`, {
       cache: "no-store",
-      signal: AbortSignal.timeout(5000),
+      signal: AbortSignal.timeout(25000),
     });
     if (response.ok) initial = (await response.json()) as EvalPayload;
   } catch {

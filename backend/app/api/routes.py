@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import asyncio
 import json
+import os
 import queue
 import threading
 import time
@@ -74,6 +75,17 @@ class FeedbackIn(BaseModel):
     query: str = Field(default="", max_length=2000)
 
 
+def _bundle_probe() -> dict | None:
+    """Which files the serverless bundle actually shipped (null when running in a container)."""
+    raw = os.environ.get("DOCPILOT_BUNDLE_PROBE")
+    if not raw:
+        return None
+    try:
+        return json.loads(raw)
+    except ValueError:  # pragma: no cover - defensive
+        return None
+
+
 @router.get("/health")
 def health(request: Request) -> dict:
     state = state_of(request)
@@ -82,6 +94,7 @@ def health(request: Request) -> dict:
         "version": "1.0.0",
         "index": state.retriever.stats(),
         "index_source": state.index_source,
+        "bundle_probe": _bundle_probe(),
         "boot_seconds": state.boot_seconds,
         "providers": {
             "llm": state.settings.llm_provider,

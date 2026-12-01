@@ -9,7 +9,7 @@ type Metrics = { requests: number; cache_hit_rate: number };
 
 async function safeJson<T>(path: string): Promise<T | null> {
   try {
-    const response = await fetch(`${API}${path}`, { cache: "no-store", signal: AbortSignal.timeout(5000) });
+    const response = await fetch(`${API}${path}`, { cache: "no-store", signal: AbortSignal.timeout(25000) });
     return response.ok ? ((await response.json()) as T) : null;
   } catch {
     return null;
