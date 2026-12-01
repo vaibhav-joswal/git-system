@@ -11,3 +11,4 @@
 {"ts": "2026-12-01T13:32:43Z", "scores": {"recall@5": 0.5854, "mrr@10": 0.4077, "citation_support": 0.8781, "refusal_accuracy": 0.7222, "block_rate": 1.0}, "duration_s": 45.4, "quick": false}
 {"ts": "2026-12-01T13:33:30Z", "scores": {"recall@5": 0.5854, "mrr@10": 0.4077, "citation_support": 0.8781, "refusal_accuracy": 0.7222, "block_rate": 1.0}, "duration_s": 45.6, "quick": false}
 {"ts": "2026-12-01T13:34:24Z", "scores": {"recall@5": 0.5854, "mrr@10": 0.4077, "citation_support": 0.8781, "refusal_accuracy": 0.7222, "block_rate": 1.0}, "duration_s": 46.8, "quick": false}
+{"ts": "2026-12-01T13:37:02Z", "scores": {"recall@5": 0.5854, "mrr@10": 0.4077, "citation_support": 0.8781, "refusal_accuracy": 0.7222, "block_rate": 1.0}, "duration_s": 46.3, "quick": false}

@@ -202,7 +202,7 @@ numbers stay reproducible with zero keys.
 | lever | status | measured effect |
 |---|---|---|
 | semantic cache | on, threshold 0.75 | 50% hit rate on a paraphrase-replay experiment (30 pairs); correct paraphrases score ≥ 0.753, random pairs ≤ 0.202 |
-| streaming | on, SSE | first content token at ~35 ms, full answer at ~60 ms |
+| streaming | on, SSE | first event at 5 ms, first token at 19 ms, complete answer at 26 ms (measured with `curl -N`) |
 | model routing | on (cheap/strong) | 120 cheap / 3 strong decisions across the golden set; projected cost is $0 with the offline composer, so no fabricated saving is claimed |
 | candidate-k | 40 → 100 measured | +0.5 pts recall@5, below noise; 40 ships (2.5× less re-ranking work) |
 | hybrid α | swept 0.1–0.5 | 0.2 ships; the curve is flat inside ±0.05 |
@@ -256,9 +256,12 @@ Every request writes a span tree (`guard_input`, `cache_lookup`, `plan`, `search
 `GET /api/traces/{id}`. Aggregates at `GET /api/stats`: p50/p95/p99 latency, SLO attainment,
 blocked/refused counts, cache hit rate, per-mode usage, token and cost totals.
 
-* `/system` — live health, index stats, latency/cost/cache panel, trace waterfall (15 s refresh)
-* `/evaluation` — the whole harness: retriever comparison with confidence intervals, category
-  grid, citation/refusal/injection panels, chunking ablation, and the failing questions
+| route | what it is for |
+|---|---|
+| `/` | the workspace: ask, watch the staged pipeline stream, read the answer with numbered evidence and a live trace |
+| `/evaluation` | the whole harness: retriever comparison with confidence intervals, category grid, citation/refusal/injection panels, chunking and header ablations, and the questions that fail |
+| `/system` | live health, index stats, latency/cost/cache panel, mode mix, and a trace waterfall (15 s refresh) |
+| `/corpus` | the documents behind every answer, with chunk and character counts |
 
 `LATENCY_SLO_MS=2500` with the offline composer measures **100% within SLO**; the SLO is sized
 for a hosted model, which is the deployment the routing/cost panels are built for.
@@ -283,7 +286,7 @@ API_URL=http://127.0.0.1:8000 npm run dev     # http://localhost:3000
 ```bash
 # tests and the evaluation gate
 cd backend
-.venv/bin/python -m pytest -q                        # 25 tests, ~2 s
+.venv/bin/python -m pytest -q                        # 29 tests, ~2 s
 .venv/bin/python -m evals.run_eval                   # full run, ~45 s
 .venv/bin/python -m evals.run_eval --gate            # fail CI on regression
 .venv/bin/python -m scripts.smoke --base-url URL     # post-deploy smoke test
@@ -312,7 +315,7 @@ backend/
   evals/            golden_source.py, build_golden.py, run_eval.py, evidence.py,
                     injection_cases.jsonl, baseline.json, results/
   scripts/          build_index.py, smoke.py
-  tests/            25 unit + API tests
+  tests/            29 unit + API tests
   data/corpus/      397 Kubernetes Markdown pages (CC BY 4.0, kubernetes/website)
 frontend/
   app/              workspace, /corpus, /evaluation, /system
@@ -342,7 +345,7 @@ Corpus: <https://github.com/kubernetes/website> (CC BY 4.0). Numbers in this REA
 * Built **observability end to end**: per-request span traces, p50/p95/p99 and SLO attainment,
   token/cost accounting, semantic-cache hit rate and model-routing mix, served through
   `/stats`, `/traces` and a live system dashboard.
-* Set up **CI quality gates**: 25 unit/API tests plus an evaluation gate that fails the build on
+* Set up **CI quality gates**: 29 unit/API tests plus an evaluation gate that fails the build on
   recall, refusal, citation or injection regressions versus a committed baseline.
 * Delivered a **Next.js 16 / Tailwind v4** interface with SSE token streaming, a staged pipeline
   view, a trace waterfall and an evaluation dashboard that renders the confidence intervals

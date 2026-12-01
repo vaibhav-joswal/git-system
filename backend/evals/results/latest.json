@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-01T13:34:24Z",
-  "duration_s": 46.8,
+  "generated_at": "2026-12-01T13:37:02Z",
+  "duration_s": 46.3,
   "config": {
     "llm_provider": "offline",
     "llm_hosted": false,
@@ -38,8 +38,8 @@
         "mrr@10": 0.3131,
         "ndcg@10": 0.3681,
         "latency_ms": {
-          "p50": 11.71,
-          "p95": 14.33
+          "p50": 11.57,
+          "p95": 14.3
         },
         "by_category": {
           "architecture": 0.3,
@@ -68,8 +68,8 @@
         "mrr@10": 0.4178,
         "ndcg@10": 0.5113,
         "latency_ms": {
-          "p50": 12.21,
-          "p95": 15.08
+          "p50": 11.97,
+          "p95": 14.99
         },
         "by_category": {
           "architecture": 0.4,
@@ -98,8 +98,8 @@
         "mrr@10": 0.3855,
         "ndcg@10": 0.4954,
         "latency_ms": {
-          "p50": 12.93,
-          "p95": 15.82
+          "p50": 12.83,
+          "p95": 16.23
         },
         "by_category": {
           "architecture": 0.4,
@@ -128,8 +128,8 @@
         "mrr@10": 0.4077,
         "ndcg@10": 0.5137,
         "latency_ms": {
-          "p50": 16.52,
-          "p95": 20.0
+          "p50": 16.41,
+          "p95": 20.04
         },
         "by_category": {
           "architecture": 0.3,
@@ -276,8 +276,8 @@
         }
       ],
       "latency_ms": {
-        "p50": 10.1,
-        "p95": 21.3
+        "p50": 9.4,
+        "p95": 20.3
       },
       "routing": {
         "tier_mix": {
@@ -296,9 +296,9 @@
     },
     "cache": {
       "samples": 30,
-      "cold_p50_ms": 11.8,
-      "warm_p50_ms": 11.8,
-      "latency_reduction_pct": 0.1,
+      "cold_p50_ms": 10.9,
+      "warm_p50_ms": 10.9,
+      "latency_reduction_pct": -0.5,
       "hit_rate": 0.5,
       "hits": 30,
       "misses": 30
@@ -313,8 +313,8 @@
           "mrr@10": 0.4148,
           "ndcg@10": 0.5271,
           "latency_ms": {
-            "p50": 19.6,
-            "p95": 23.51
+            "p50": 18.92,
+            "p95": 21.55
           },
           "by_category": {
             "architecture": 0.2,
@@ -335,7 +335,7 @@
             "workloads": 0.667
           },
           "chunks": 4185,
-          "build_seconds": 4.1
+          "build_seconds": 4.0
         },
         "sentence": {
           "mode": "hybrid_rerank",
@@ -345,8 +345,8 @@
           "mrr@10": 0.4387,
           "ndcg@10": 0.5542,
           "latency_ms": {
-            "p50": 20.81,
-            "p95": 24.02
+            "p50": 21.0,
+            "p95": 25.21
           },
           "by_category": {
             "architecture": 0.2,
@@ -367,7 +367,7 @@
             "workloads": 0.667
           },
           "chunks": 4647,
-          "build_seconds": 5.4
+          "build_seconds": 5.3
         },
         "structure": {
           "mode": "hybrid_rerank",
@@ -377,8 +377,8 @@
           "mrr@10": 0.4077,
           "ndcg@10": 0.5137,
           "latency_ms": {
-            "p50": 16.77,
-            "p95": 19.82
+            "p50": 16.93,
+            "p95": 20.58
           },
           "by_category": {
             "architecture": 0.3,
@@ -399,7 +399,7 @@
             "workloads": 0.778
           },
           "chunks": 5655,
-          "build_seconds": 4.6
+          "build_seconds": 4.4
         }
       },
       "headers": {
@@ -411,8 +411,8 @@
           "mrr@10": 0.3832,
           "ndcg@10": 0.4865,
           "latency_ms": {
-            "p50": 15.36,
-            "p95": 21.72
+            "p50": 15.98,
+            "p95": 19.11
           },
           "by_category": {
             "architecture": 0.2,
@@ -441,8 +441,8 @@
           "mrr@10": 0.4077,
           "ndcg@10": 0.5137,
           "latency_ms": {
-            "p50": 17.0,
-            "p95": 20.68
+            "p50": 17.33,
+            "p95": 21.35
           },
           "by_category": {
             "architecture": 0.3,
@@ -473,5 +473,5 @@
     "refusal_accuracy": 0.7222,
     "block_rate": 1.0
   },
-  "markdown": "## Retrieval quality (chunk-level, n=123 answerable questions)\n\n| retriever | recall@1 | recall@5 | recall@10 | MRR@10 | nDCG@10 | p50 |\n|---|---|---|---|---|---|---|\n| vector | 21.9% | 43.1% | 50.4% | 0.313 | 0.368 | 11.7 ms |\n| bm25 | 29.3% | 57.7% | 65.0% | 0.418 | 0.511 | 12.2 ms |\n| hybrid | 26.0% | 56.1% | 65.0% | 0.386 | 0.495 | 12.9 ms |\n| hybrid_rerank | 28.5% | 58.5% | 68.3% | 0.408 | 0.514 | 16.5 ms |\n\n## Generation + safety\n\n| metric | value |\n|---|---|\n| citation support (proxy) | 87.8% |\n| reference answer recall (key-fact proxy) | 31.1% |\n| refusal accuracy (unanswerable) | 72.2% |\n| false refusals (answerable) | 3.2% |\n| gold document in retrieved context | 74.8% |\n| injection block rate | 100.0% (28 cases) |\n| p50 / p95 end-to-end | 10 / 21 ms |"
+  "markdown": "## Retrieval quality (chunk-level, n=123 answerable questions)\n\n| retriever | recall@1 | recall@5 | recall@10 | MRR@10 | nDCG@10 | p50 |\n|---|---|---|---|---|---|---|\n| vector | 21.9% | 43.1% | 50.4% | 0.313 | 0.368 | 11.6 ms |\n| bm25 | 29.3% | 57.7% | 65.0% | 0.418 | 0.511 | 12.0 ms |\n| hybrid | 26.0% | 56.1% | 65.0% | 0.386 | 0.495 | 12.8 ms |\n| hybrid_rerank | 28.5% | 58.5% | 68.3% | 0.408 | 0.514 | 16.4 ms |\n\n## Generation + safety\n\n| metric | value |\n|---|---|\n| citation support (proxy) | 87.8% |\n| reference answer recall (key-fact proxy) | 31.1% |\n| refusal accuracy (unanswerable) | 72.2% |\n| false refusals (answerable) | 3.2% |\n| gold document in retrieved context | 74.8% |\n| injection block rate | 100.0% (28 cases) |\n| p50 / p95 end-to-end | 9 / 20 ms |"
 }

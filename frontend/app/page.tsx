@@ -46,9 +46,72 @@ export default function WorkspacePage() {
       .catch(() => undefined);
   }, []);
 
+  // The backend answers in ~25 ms, which is faster than a human can read. Steps and tokens are
+  // therefore revealed on a short queue: the pipeline strip reads like a pipeline, and the answer
+  // is written out at reading speed instead of appearing all at once.
+  const stepQueue = useRef<AgentStep[]>([]);
+  const stepTimer = useRef<number | null>(null);
+  const textQueue = useRef("");
+  const textTimer = useRef<number | null>(null);
+  const finalAnswer = useRef<Answer | null>(null);
+
+  const clearTimers = useCallback(() => {
+    if (stepTimer.current !== null) window.clearTimeout(stepTimer.current);
+    if (textTimer.current !== null) window.clearTimeout(textTimer.current);
+    stepTimer.current = null;
+    textTimer.current = null;
+    stepQueue.current = [];
+    textQueue.current = "";
+    finalAnswer.current = null;
+  }, []);
+
+  const finish = useCallback((payload: Answer) => {
+    clearTimers();
+    setAnswer(payload);
+    setPassages(payload.passages);
+    setSteps(payload.steps);
+    setStreamed("");
+    setPhase("done");
+  }, [clearTimers]);
+
+  const drainSteps = useCallback(() => {
+    if (stepTimer.current !== null) return;
+    const tick = () => {
+      const next = stepQueue.current.shift();
+      if (!next) {
+        stepTimer.current = null;
+        return;
+      }
+      setSteps((current) => [...current, next]);
+      if (next.name === "compose") setPhase("composing");
+      stepTimer.current = window.setTimeout(tick, 110);
+    };
+    stepTimer.current = window.setTimeout(tick, 0);
+  }, []);
+
+  const drainText = useCallback(() => {
+    if (textTimer.current !== null) return;
+    const tick = () => {
+      if (!textQueue.current.length) {
+        textTimer.current = null;
+        if (finalAnswer.current) finish(finalAnswer.current);
+        return;
+      }
+      // Reveal in proportion to the answer length so a long answer still lands in ~1.4 s.
+      const total = finalAnswer.current?.answer.length ?? 600;
+      const chunk = Math.max(4, Math.ceil(total / 80));
+      const piece = textQueue.current.slice(0, chunk);
+      textQueue.current = textQueue.current.slice(chunk);
+      setStreamed((current) => current + piece);
+      textTimer.current = window.setTimeout(tick, 16);
+    };
+    textTimer.current = window.setTimeout(tick, 0);
+  }, [finish]);
+
   const run = useCallback(
     async (question: string, selectedMode = mode) => {
       abortRef.current?.abort();
+      clearTimers();
       const controller = new AbortController();
       abortRef.current = controller;
       setQuery(question);
@@ -65,23 +128,30 @@ export default function WorkspacePage() {
           (event) => {
             switch (event.type) {
               case "step":
-                setSteps((current) => [...current, event.data]);
-                if (event.data.name === "compose") setPhase("composing");
+                stepQueue.current.push(event.data);
+                drainSteps();
                 break;
               case "passages":
                 setPassages(event.data);
                 break;
               case "token":
-                setStreamed((current) => current + event.data.text);
+                textQueue.current += event.data.text;
+                drainText();
                 break;
               case "done":
-                setAnswer(event.data);
-                setStreamed("");
+                finalAnswer.current = event.data;
                 setPassages(event.data.passages);
-                setSteps(event.data.steps);
-                setPhase("done");
+                if (!textQueue.current.length && textTimer.current === null) {
+                  finish(event.data);
+                } else {
+                  // safety net: never leave the view mid-typing if a timer is lost
+                  window.setTimeout(() => {
+                    if (finalAnswer.current) finish(finalAnswer.current);
+                  }, 4000);
+                }
                 break;
               case "error":
+                clearTimers();
                 setError(event.data.message);
                 setPhase("error");
                 break;
@@ -93,12 +163,15 @@ export default function WorkspacePage() {
         );
       } catch (exception) {
         if ((exception as Error)?.name === "AbortError") return;
+        clearTimers();
         setError((exception as Error)?.message ?? "Request failed");
         setPhase("error");
       }
     },
-    [mode],
+    [mode, clearTimers, drainSteps, drainText, finish],
   );
+
+  useEffect(() => clearTimers, [clearTimers]);
 
   useEffect(() => {
     const pending = takePendingQuestion();
