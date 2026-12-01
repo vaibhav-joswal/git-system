@@ -29,6 +29,11 @@ def main() -> int:
     parser.add_argument("--chunk-chars", type=int, default=None)
     parser.add_argument("--no-header", action="store_true", help="ablation: drop section headers from indexed text")
     parser.add_argument("--check", action="store_true", help="report status without rebuilding")
+    parser.add_argument(
+        "--stamp",
+        action="store_true",
+        help="drop a .baked stamp in the index dir (deploy builds use this to prove the artifact shipped)",
+    )
     args = parser.parse_args()
 
     settings = get_settings()
@@ -55,6 +60,10 @@ def main() -> int:
         f"from {len(retriever.docs):,} documents "
         f"({settings.chunk_strategy}, {settings.chunk_chars} chars, {len(retriever.tables)} tables)"
     )
+    if args.stamp:
+        stamp = settings.index_dir / ".baked"
+        stamp.write_text(f"built {int(time.time())}\n", encoding="utf-8")
+        print(f"stamped {stamp}")
     print(f"index dir: {settings.index_dir}")
     return 0
 
