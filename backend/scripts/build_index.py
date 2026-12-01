@@ -60,8 +60,14 @@ def main() -> int:
         f"from {len(retriever.docs):,} documents "
         f"({settings.chunk_strategy}, {settings.chunk_chars} chars, {len(retriever.tables)} tables)"
     )
+    # Write the artifacts, not just the report: this is what a deploy build needs, since
+    # nothing built here survives unless it lands on disk inside the function bundle.
+    index_dir = Path(settings.index_dir)
+    retriever.save(index_dir)
+    print(f"saved {index_dir}")
+
     if args.stamp:
-        stamp = settings.index_dir / ".baked"
+        stamp = index_dir / ".baked"
         stamp.write_text(f"built {int(time.time())}\n", encoding="utf-8")
         print(f"stamped {stamp}")
     print(f"index dir: {settings.index_dir}")
