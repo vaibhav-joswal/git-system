@@ -125,6 +125,15 @@ class AppState:
         settings = settings or get_settings()
         started = time.perf_counter()
         index_dir = Path(settings.index_dir)
+
+        def persist(retriever: Retriever) -> None:
+            # Serverless containers mount the bundle read-only: a rebuild must still boot, so a
+            # failed write is reported and swallowed rather than turning boot into a 500.
+            try:
+                retriever.save(index_dir)
+            except OSError as exc:
+                print(f"[boot] index dir not writable ({exc}); keeping the index in memory")
+
         source = "index-cache"
         if (index_dir / "meta.json").exists() and (index_dir / "bm25.npz").exists():
             try:
@@ -132,11 +141,11 @@ class AppState:
             except Exception as exc:  # pragma: no cover - corrupt index fallback
                 print(f"[boot] index load failed ({exc}); rebuilding")
                 retriever = Retriever.build(settings)
-                retriever.save(index_dir)
+                persist(retriever)
                 source = "rebuild"
         else:
             retriever = Retriever.build(settings)
-            retriever.save(index_dir)
+            persist(retriever)
             source = "fresh-build"
 
         tracer = Tracer(trace_dir=Path(settings.trace_dir), persist=True)
