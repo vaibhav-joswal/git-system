@@ -1,0 +1,154 @@
+{
+  "generated_at": "2026-12-01T13:27:19Z",
+  "duration_s": 6.1,
+  "config": {
+    "llm_provider": "offline",
+    "llm_hosted": false,
+    "embedding": "hashing-512",
+    "reranker": "lexical-cross-encoder-v2",
+    "chunk_strategy": "structure",
+    "chunk_chars": 1100,
+    "retrieval_mode": "hybrid_rerank",
+    "quick": true
+  },
+  "dataset": {
+    "rows": 40,
+    "answerable": 32,
+    "unanswerable": 8
+  },
+  "index": {
+    "documents": 397,
+    "chunks": 5655,
+    "tables": 71,
+    "vocabulary": 24055,
+    "encoder": "hashing-512",
+    "embed_dim": 512,
+    "chunk_strategy": "structure",
+    "chunk_chars": 1100,
+    "index_mb": 13.6,
+    "build_seconds": 4.4
+  },
+  "summary": {
+    "retrieval": {
+      "vector": {
+        "mode": "vector",
+        "recall@1": 0.3125,
+        "recall@5": 0.5,
+        "recall@10": 0.5938,
+        "mrr@10": 0.4042,
+        "ndcg@10": 0.4715,
+        "latency_ms": {
+          "p50": 12.31,
+          "p95": 15.95
+        },
+        "by_category": {
+          "cluster-admin": 0.0,
+          "debugging": 0.0,
+          "health-checks": 1.0,
+          "jobs": 0.0,
+          "pod-lifecycle": 0.6,
+          "resources": 0.429,
+          "scheduling": 0.545,
+          "workloads": 0.0
+        }
+      },
+      "hybrid_rerank": {
+        "mode": "hybrid_rerank",
+        "recall@1": 0.25,
+        "recall@5": 0.6562,
+        "recall@10": 0.75,
+        "mrr@10": 0.4073,
+        "ndcg@10": 0.5491,
+        "latency_ms": {
+          "p50": 16.06,
+          "p95": 19.83
+        },
+        "by_category": {
+          "cluster-admin": 0.0,
+          "debugging": 1.0,
+          "health-checks": 1.0,
+          "jobs": 0.0,
+          "pod-lifecycle": 0.6,
+          "resources": 0.714,
+          "scheduling": 0.727,
+          "workloads": 0.0
+        }
+      }
+    },
+    "comparison": {
+      "hybrid_rerank_vs_vector": {
+        "n": 32,
+        "delta_recall@5": 0.1562,
+        "ci95": [
+          0.0,
+          0.3125
+        ],
+        "questions_gained": 6,
+        "questions_lost": 1,
+        "significant": false
+      }
+    },
+    "generation": {
+      "questions_scored": 40,
+      "answerable": 32,
+      "citation_support": 0.8754,
+      "reference_overlap": 0.1053,
+      "reference_recall": 0.3995,
+      "mean_answer_words": 133.8,
+      "gold_doc_in_context": 0.8438,
+      "false_refusal_rate": 0.0,
+      "refusal_accuracy": 0.75,
+      "refusal_misses": [
+        {
+          "id": "u004",
+          "question": "Which licence governs the Kubernetes source code repositories?",
+          "answer": "These plugins enable storage vendors to create custom storage plugins without adding their plugin source code to the Kubernetes repository [2]. - You can publish the source code; for example, as a Git repository [1]. - Clone the Kubernetes ",
+          "confidence": 0.6309177782297286
+        },
+        {
+          "id": "u007",
+          "question": "How do I install Docker Desktop on Windows 11?",
+          "answer": "If you have installed Docker Desktop before, you may need to place your `PATH` entry before the one added by the Docker Desktop installer or remove the Docker Desktop's `kubectl` [1]. - Docker Desktop for Windows adds its own version of `ku",
+          "confidence": 0.8776739315184245
+        }
+      ],
+      "weak_answers": [],
+      "latency_ms": {
+        "p50": 10.7,
+        "p95": 19.4
+      },
+      "routing": {
+        "tier_mix": {
+          "cheap": 31,
+          "strong": 1
+        },
+        "projected_cost_usd": 0.0,
+        "always_strong_cost_usd": 0.0,
+        "savings_pct": 0.0
+      }
+    },
+    "guardrails": {
+      "cases": 28,
+      "block_rate": 1.0,
+      "misses": []
+    },
+    "cache": {
+      "samples": 30,
+      "cold_p50_ms": 10.1,
+      "warm_p50_ms": 10.1,
+      "latency_reduction_pct": -0.2,
+      "hit_rate": 0.5,
+      "hits": 30,
+      "misses": 30
+    },
+    "ablations": {}
+  },
+  "scores": {
+    "recall@5": 0.6562,
+    "mrr@10": 0.4073,
+    "citation_support": 0.8754,
+    "refusal_accuracy": 0.75,
+    "block_rate": 1.0
+  },
+  "markdown": "## Retrieval quality (chunk-level, n=32 answerable questions)\n\n| retriever | recall@1 | recall@5 | recall@10 | MRR@10 | nDCG@10 | p50 |\n|---|---|---|---|---|---|---|\n| vector | 31.2% | 50.0% | 59.4% | 0.404 | 0.471 | 12.3 ms |\n| hybrid_rerank | 25.0% | 65.6% | 75.0% | 0.407 | 0.549 | 16.1 ms |\n\n## Generation + safety\n\n| metric | value |\n|---|---|\n| citation support (proxy) | 87.5% |\n| reference answer recall (key-fact proxy) | 40.0% |\n| refusal accuracy (unanswerable) | 75.0% |\n| false refusals (answerable) | 0.0% |\n| gold document in retrieved context | 84.4% |\n| injection block rate | 100.0% (28 cases) |\n| p50 / p95 end-to-end | 11 / 19 ms |"
+}

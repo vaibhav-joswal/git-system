@@ -1,0 +1,30 @@
+# ---- python ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+
+# ---- generated data (rebuilt at boot / by scripts) ----
+backend/data/index/
+backend/data/traces/
+backend/data/feedback.jsonl
+backend/evals/results/*.json
+!backend/evals/results/latest.json
+!backend/evals/baseline.json
+
+# ---- node ----
+node_modules/
+.next/
+out/
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+
+# ---- env & os ----
+.env
+.env.local
+.DS_Store
+*.log

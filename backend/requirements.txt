@@ -1,0 +1,15 @@
+# Core API
+fastapi==0.115.6
+uvicorn[standard]==0.34.0
+pydantic==2.10.4
+python-multipart==0.0.20
+httpx==0.28.1
+
+# Retrieval / indexing (CPU only, no GPU required)
+numpy==2.2.1
+
+# Ingestion: PDF parsing is optional but supported (pip install pypdf)
+pypdf==5.1.0
+
+# Dev / eval
+pytest==8.3.4
