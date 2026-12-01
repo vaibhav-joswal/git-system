@@ -367,7 +367,6 @@ def gate(summary: dict, baseline: dict | None) -> tuple[bool, list[str]]:
             problems.append(f"{key} {checks[key]:.3f} below floor {floor}")
     if baseline:
         for key, tolerance in REGRESSION_TOLERANCE.items():
-            previous = baseline.get("summary", {}).get(key.replace("recall@5", "retrieval").split("@")[0], None)
             prev = _baseline_value(baseline, key)
             if prev is not None and checks[key] < prev - tolerance:
                 problems.append(f"{key} regressed {prev:.3f} -> {checks[key]:.3f} (tolerance {tolerance})")
@@ -420,12 +419,15 @@ def main() -> int:
     parser.add_argument("--gate", action="store_true", help="compare against baseline and exit non-zero on regression")
     parser.add_argument("--update-baseline", action="store_true")
     parser.add_argument("--skip-ablation", action="store_true")
-    parser.add_argument("--out", default=str(RESULTS_DIR / "latest.json"))
+    parser.add_argument("--out", default=None)
     args = parser.parse_args()
 
     settings = get_settings()
     RESULTS_DIR.mkdir(parents=True, exist_ok=True)
     rows = load_golden()
+    # A quick run is a smoke test, not a result: it must never overwrite the published
+    # numbers that /api/eval/latest serves.
+    out_path = Path(args.out) if args.out else RESULTS_DIR / ("latest_quick.json" if args.quick else "latest.json")
     if args.quick:
         keep = {"hybrid_rerank", "vector"}
         answerable = [r for r in rows if r["answerable"]]
@@ -535,7 +537,6 @@ def main() -> int:
         ),
     }
 
-    out_path = Path(args.out)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     out_path.write_text(json.dumps(payload, indent=2), encoding="utf-8")
     history = RESULTS_DIR / "history.jsonl"
@@ -561,7 +562,7 @@ def main() -> int:
     if args.gate:
         baseline_path = EVAL_DIR / "baseline.json"
         baseline = json.loads(baseline_path.read_text(encoding="utf-8")) if baseline_path.exists() else None
-        ok, problems = gate(payload, baseline)
+        ok, problems = gate(payload["summary"], baseline)
         if not ok:
             print("\nQUALITY GATE FAILED")
             for problem in problems:

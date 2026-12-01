@@ -9,8 +9,8 @@
         "mrr@10": 0.3131,
         "ndcg@10": 0.3681,
         "latency_ms": {
-          "p50": 11.86,
-          "p95": 14.8
+          "p50": 11.26,
+          "p95": 13.91
         },
         "by_category": {
           "architecture": 0.3,
@@ -39,8 +39,8 @@
         "mrr@10": 0.4178,
         "ndcg@10": 0.5113,
         "latency_ms": {
-          "p50": 12.01,
-          "p95": 14.91
+          "p50": 12.08,
+          "p95": 14.64
         },
         "by_category": {
           "architecture": 0.4,
@@ -69,8 +69,8 @@
         "mrr@10": 0.3855,
         "ndcg@10": 0.4954,
         "latency_ms": {
-          "p50": 12.38,
-          "p95": 14.88
+          "p50": 12.36,
+          "p95": 15.02
         },
         "by_category": {
           "architecture": 0.4,
@@ -99,8 +99,8 @@
         "mrr@10": 0.4077,
         "ndcg@10": 0.5137,
         "latency_ms": {
-          "p50": 17.83,
-          "p95": 25.7
+          "p50": 16.32,
+          "p95": 19.9
         },
         "by_category": {
           "architecture": 0.3,
@@ -247,8 +247,8 @@
         }
       ],
       "latency_ms": {
-        "p50": 9.6,
-        "p95": 20.7
+        "p50": 9.9,
+        "p95": 20.5
       },
       "routing": {
         "tier_mix": {
@@ -267,9 +267,9 @@
     },
     "cache": {
       "samples": 30,
-      "cold_p50_ms": 10.6,
-      "warm_p50_ms": 10.6,
-      "latency_reduction_pct": 0.3,
+      "cold_p50_ms": 9.8,
+      "warm_p50_ms": 9.8,
+      "latency_reduction_pct": 0.2,
       "hit_rate": 0.5,
       "hits": 30,
       "misses": 30
@@ -284,8 +284,8 @@
           "mrr@10": 0.4148,
           "ndcg@10": 0.5271,
           "latency_ms": {
-            "p50": 18.79,
-            "p95": 23.48
+            "p50": 19.31,
+            "p95": 22.94
           },
           "by_category": {
             "architecture": 0.2,
@@ -306,7 +306,7 @@
             "workloads": 0.667
           },
           "chunks": 4185,
-          "build_seconds": 4.2
+          "build_seconds": 4.1
         },
         "sentence": {
           "mode": "hybrid_rerank",
@@ -316,8 +316,8 @@
           "mrr@10": 0.4387,
           "ndcg@10": 0.5542,
           "latency_ms": {
-            "p50": 20.53,
-            "p95": 24.36
+            "p50": 19.18,
+            "p95": 22.31
           },
           "by_category": {
             "architecture": 0.2,
@@ -338,7 +338,7 @@
             "workloads": 0.667
           },
           "chunks": 4647,
-          "build_seconds": 5.0
+          "build_seconds": 5.1
         },
         "structure": {
           "mode": "hybrid_rerank",
@@ -348,8 +348,8 @@
           "mrr@10": 0.4077,
           "ndcg@10": 0.5137,
           "latency_ms": {
-            "p50": 16.12,
-            "p95": 19.17
+            "p50": 16.72,
+            "p95": 20.46
           },
           "by_category": {
             "architecture": 0.3,
@@ -382,8 +382,8 @@
           "mrr@10": 0.3832,
           "ndcg@10": 0.4865,
           "latency_ms": {
-            "p50": 16.07,
-            "p95": 22.63
+            "p50": 14.33,
+            "p95": 17.41
           },
           "by_category": {
             "architecture": 0.2,
@@ -412,8 +412,8 @@
           "mrr@10": 0.4077,
           "ndcg@10": 0.5137,
           "latency_ms": {
-            "p50": 16.47,
-            "p95": 20.1
+            "p50": 15.7,
+            "p95": 19.12
           },
           "by_category": {
             "architecture": 0.3,

@@ -278,3 +278,44 @@ def test_api_end_to_end():
         documents = client.get("/api/documents?limit=5")
         assert documents.status_code == 200
         assert documents.json()["total"] > 0
+
+
+# --------------------------------------------------------------------------- #
+# the CI quality gate itself
+# --------------------------------------------------------------------------- #
+def _summary(recall=0.58, mrr=0.40, citation=0.87, refusal=0.72, block=1.0) -> dict:
+    return {
+        "retrieval": {"hybrid_rerank": {"recall@5": recall, "mrr@10": mrr}},
+        "generation": {"citation_support": citation, "refusal_accuracy": refusal},
+        "guardrails": {"block_rate": block},
+    }
+
+
+def test_gate_passes_on_a_healthy_run():
+    from evals.run_eval import gate
+
+    ok, problems = gate(_summary(), None)
+    assert ok and problems == []
+
+
+def test_gate_fails_below_a_floor():
+    from evals.run_eval import gate
+
+    ok, problems = gate(_summary(refusal=0.55), None)
+    assert not ok
+    assert any("refusal_accuracy" in problem and "floor" in problem for problem in problems)
+
+
+def test_gate_fails_on_a_regression_against_baseline():
+    from evals.run_eval import gate
+
+    ok, problems = gate(_summary(recall=0.56), {"summary": _summary(recall=0.60)})
+    assert not ok
+    assert any("regressed" in problem for problem in problems)
+
+
+def test_gate_tolerates_a_small_dip():
+    from evals.run_eval import gate
+
+    ok, problems = gate(_summary(recall=0.59), {"summary": _summary(recall=0.60)})
+    assert ok, problems

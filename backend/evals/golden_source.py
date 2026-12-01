@@ -423,7 +423,7 @@ ROWS = [
     ("u003", "What is the AWS EBS gp3 baseline IOPS limit?", "off-topic", "n/a",
      "", [], "Cloud-provider specific.", False),
     ("u004", "Which licence governs the Kubernetes source code repositories?", "off-topic", "n/a",
-     "", [], "Repository policy, not documentation.", False),
+     "", [], "Only the docs-site licence (CC BY 4.0) is in the corpus; the source-code licence is not.", False),
     ("u005", "How many lines of Go code are in the kubelet today?", "off-topic", "n/a",
      "", [], "Not documentation content.", False),
     ("u006", "What was Kubernetes' original internal codename at Google?", "off-topic", "n/a",

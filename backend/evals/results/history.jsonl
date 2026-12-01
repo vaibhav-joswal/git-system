@@ -6,3 +6,8 @@
 {"ts": "2026-12-01T13:25:47Z", "scores": {"recall@5": 0.5935, "mrr@10": 0.4054, "citation_support": 0.8437, "refusal_accuracy": 0.7222, "block_rate": 1.0}, "duration_s": 47.0, "quick": false}
 {"ts": "2026-12-01T13:27:11Z", "scores": {"recall@5": 0.5854, "mrr@10": 0.4077, "citation_support": 0.8781, "refusal_accuracy": 0.7222, "block_rate": 1.0}, "duration_s": 45.8, "quick": false}
 {"ts": "2026-12-01T13:27:19Z", "scores": {"recall@5": 0.6562, "mrr@10": 0.4073, "citation_support": 0.8754, "refusal_accuracy": 0.75, "block_rate": 1.0}, "duration_s": 6.1, "quick": true}
+{"ts": "2026-12-01T13:28:02Z", "scores": {"recall@5": 0.6562, "mrr@10": 0.4073, "citation_support": 0.8754, "refusal_accuracy": 0.75, "block_rate": 1.0}, "duration_s": 5.9, "quick": true}
+{"ts": "2026-12-01T13:28:48Z", "scores": {"recall@5": 0.5854, "mrr@10": 0.4077, "citation_support": 0.8781, "refusal_accuracy": 0.7222, "block_rate": 1.0}, "duration_s": 44.6, "quick": false}
+{"ts": "2026-12-01T13:32:43Z", "scores": {"recall@5": 0.5854, "mrr@10": 0.4077, "citation_support": 0.8781, "refusal_accuracy": 0.7222, "block_rate": 1.0}, "duration_s": 45.4, "quick": false}
+{"ts": "2026-12-01T13:33:30Z", "scores": {"recall@5": 0.5854, "mrr@10": 0.4077, "citation_support": 0.8781, "refusal_accuracy": 0.7222, "block_rate": 1.0}, "duration_s": 45.6, "quick": false}
+{"ts": "2026-12-01T13:34:24Z", "scores": {"recall@5": 0.5854, "mrr@10": 0.4077, "citation_support": 0.8781, "refusal_accuracy": 0.7222, "block_rate": 1.0}, "duration_s": 46.8, "quick": false}

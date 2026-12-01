@@ -1,6 +1,6 @@
 {
-  "generated_at": "2026-12-01T13:27:19Z",
-  "duration_s": 6.1,
+  "generated_at": "2026-12-01T13:34:24Z",
+  "duration_s": 46.8,
   "config": {
     "llm_provider": "offline",
     "llm_hosted": false,
@@ -9,12 +9,12 @@
     "chunk_strategy": "structure",
     "chunk_chars": 1100,
     "retrieval_mode": "hybrid_rerank",
-    "quick": true
+    "quick": false
   },
   "dataset": {
-    "rows": 40,
-    "answerable": 32,
-    "unanswerable": 8
+    "rows": 141,
+    "answerable": 123,
+    "unanswerable": 18
   },
   "index": {
     "documents": 397,
@@ -26,78 +26,165 @@
     "chunk_strategy": "structure",
     "chunk_chars": 1100,
     "index_mb": 13.6,
-    "build_seconds": 4.4
+    "build_seconds": 4.3
   },
   "summary": {
     "retrieval": {
       "vector": {
         "mode": "vector",
-        "recall@1": 0.3125,
-        "recall@5": 0.5,
-        "recall@10": 0.5938,
-        "mrr@10": 0.4042,
-        "ndcg@10": 0.4715,
+        "recall@1": 0.2195,
+        "recall@5": 0.4309,
+        "recall@10": 0.5041,
+        "mrr@10": 0.3131,
+        "ndcg@10": 0.3681,
         "latency_ms": {
-          "p50": 12.31,
-          "p95": 15.95
+          "p50": 11.71,
+          "p95": 14.33
         },
         "by_category": {
-          "cluster-admin": 0.0,
-          "debugging": 0.0,
+          "architecture": 0.3,
+          "autoscaling": 0.0,
+          "cluster-admin": 0.286,
+          "config": 0.667,
+          "debugging": 0.333,
+          "extensibility": 0.375,
           "health-checks": 1.0,
-          "jobs": 0.0,
+          "jobs": 0.333,
+          "networking": 0.571,
+          "observability": 0.333,
           "pod-lifecycle": 0.6,
-          "resources": 0.429,
+          "resources": 0.5,
           "scheduling": 0.545,
-          "workloads": 0.0
+          "security": 0.333,
+          "storage": 0.5,
+          "workloads": 0.333
+        }
+      },
+      "bm25": {
+        "mode": "bm25",
+        "recall@1": 0.2927,
+        "recall@5": 0.5772,
+        "recall@10": 0.6504,
+        "mrr@10": 0.4178,
+        "ndcg@10": 0.5113,
+        "latency_ms": {
+          "p50": 12.21,
+          "p95": 15.08
+        },
+        "by_category": {
+          "architecture": 0.4,
+          "autoscaling": 0.6,
+          "cluster-admin": 0.429,
+          "config": 0.667,
+          "debugging": 0.667,
+          "extensibility": 0.5,
+          "health-checks": 1.0,
+          "jobs": 0.333,
+          "networking": 0.714,
+          "observability": 0.333,
+          "pod-lifecycle": 0.6,
+          "resources": 0.75,
+          "scheduling": 0.364,
+          "security": 0.444,
+          "storage": 0.75,
+          "workloads": 0.778
+        }
+      },
+      "hybrid": {
+        "mode": "hybrid",
+        "recall@1": 0.2602,
+        "recall@5": 0.561,
+        "recall@10": 0.6504,
+        "mrr@10": 0.3855,
+        "ndcg@10": 0.4954,
+        "latency_ms": {
+          "p50": 12.93,
+          "p95": 15.82
+        },
+        "by_category": {
+          "architecture": 0.4,
+          "autoscaling": 0.2,
+          "cluster-admin": 0.429,
+          "config": 0.667,
+          "debugging": 0.667,
+          "extensibility": 0.5,
+          "health-checks": 1.0,
+          "jobs": 0.333,
+          "networking": 0.643,
+          "observability": 0.333,
+          "pod-lifecycle": 0.6,
+          "resources": 0.75,
+          "scheduling": 0.455,
+          "security": 0.333,
+          "storage": 0.875,
+          "workloads": 0.778
         }
       },
       "hybrid_rerank": {
         "mode": "hybrid_rerank",
-        "recall@1": 0.25,
-        "recall@5": 0.6562,
-        "recall@10": 0.75,
-        "mrr@10": 0.4073,
-        "ndcg@10": 0.5491,
+        "recall@1": 0.2846,
+        "recall@5": 0.5854,
+        "recall@10": 0.6829,
+        "mrr@10": 0.4077,
+        "ndcg@10": 0.5137,
         "latency_ms": {
-          "p50": 16.06,
-          "p95": 19.83
+          "p50": 16.52,
+          "p95": 20.0
         },
         "by_category": {
-          "cluster-admin": 0.0,
-          "debugging": 1.0,
+          "architecture": 0.3,
+          "autoscaling": 0.6,
+          "cluster-admin": 0.429,
+          "config": 0.667,
+          "debugging": 0.5,
+          "extensibility": 0.5,
           "health-checks": 1.0,
-          "jobs": 0.0,
+          "jobs": 0.333,
+          "networking": 0.714,
+          "observability": 0.333,
           "pod-lifecycle": 0.6,
-          "resources": 0.714,
+          "resources": 0.75,
           "scheduling": 0.727,
-          "workloads": 0.0
+          "security": 0.444,
+          "storage": 0.625,
+          "workloads": 0.778
         }
       }
     },
     "comparison": {
-      "hybrid_rerank_vs_vector": {
-        "n": 32,
-        "delta_recall@5": 0.1562,
+      "hybrid_rerank_vs_bm25": {
+        "n": 123,
+        "delta_recall@5": 0.0081,
         "ci95": [
-          0.0,
-          0.3125
+          -0.0488,
+          0.065
         ],
         "questions_gained": 6,
-        "questions_lost": 1,
+        "questions_lost": 5,
         "significant": false
+      },
+      "hybrid_rerank_vs_vector": {
+        "n": 123,
+        "delta_recall@5": 0.1545,
+        "ci95": [
+          0.0732,
+          0.2439
+        ],
+        "questions_gained": 24,
+        "questions_lost": 5,
+        "significant": true
       }
     },
     "generation": {
-      "questions_scored": 40,
-      "answerable": 32,
-      "citation_support": 0.8754,
-      "reference_overlap": 0.1053,
-      "reference_recall": 0.3995,
-      "mean_answer_words": 133.8,
-      "gold_doc_in_context": 0.8438,
-      "false_refusal_rate": 0.0,
-      "refusal_accuracy": 0.75,
+      "questions_scored": 141,
+      "answerable": 123,
+      "citation_support": 0.8781,
+      "reference_overlap": 0.0793,
+      "reference_recall": 0.3106,
+      "mean_answer_words": 117.5,
+      "gold_doc_in_context": 0.748,
+      "false_refusal_rate": 0.0325,
+      "refusal_accuracy": 0.7222,
       "refusal_misses": [
         {
           "id": "u004",
@@ -110,17 +197,92 @@
           "question": "How do I install Docker Desktop on Windows 11?",
           "answer": "If you have installed Docker Desktop before, you may need to place your `PATH` entry before the one added by the Docker Desktop installer or remove the Docker Desktop's `kubectl` [1]. - Docker Desktop for Windows adds its own version of `ku",
           "confidence": 0.8776739315184245
+        },
+        {
+          "id": "u009",
+          "question": "What is the p99 latency of the API server in my production cluster?",
+          "answer": "Extension API servers should have low latency networking to and from the kube-apiserver [1]. - If your extension API server cannot achieve that latency requirement, consider making changes that let you meet it [1]. - In a typical production",
+          "confidence": 0.67161094132976
+        },
+        {
+          "id": "u012",
+          "question": "How do I configure Terraform to provision an EKS cluster?",
+          "answer": "Karpenter supports auto-provisioning, so the user only has to configure a set of constraints for the provisioned Nodes, instead of fully configuring homogeneous groups [unsupported]. - Cluster Autoscaler provides cloud provider integrations",
+          "confidence": 0.781316401395802
+        },
+        {
+          "id": "u016",
+          "question": "Which programming language should I learn before Kubernetes?",
+          "answer": "Analogous to many programming language frameworks that have component lifecycle hooks, such as Angular, Kubernetes provides Containers with lifecycle hooks [1]. - Users can choose any language for a CRD controller. | Requires programming an",
+          "confidence": 0.581057557677617
         }
       ],
-      "weak_answers": [],
+      "weak_answers": [
+        {
+          "id": "q041",
+          "question": "How do the iptables and IPVS proxy modes differ?",
+          "support": 0.0,
+          "refused": true,
+          "answer": "I don't know. The retrieved passages don't support an answer to this \u2014 best sentence covers 21% of the question\n\nClosest page: **Debug Services** \u203a Is the kube-proxy working? > Is kube-proxy running? > Iptables mode \u2014 [1](https://kubernetes.io/docs/tasks/debug/debug-application/d"
+        },
+        {
+          "id": "q049",
+          "question": "What supersedes Ingress for newer routing APIs?",
+          "support": 0.0,
+          "refused": true,
+          "answer": "I don't know. The retrieved passages don't support an answer to this \u2014 best sentence covers 17% of the question\n\nClosest page: **Upgrade A Cluster** \u203a Post-upgrade tasks > Switch your cluster's storage API version \u2014 [1](https://kubernetes.io/docs/tasks/administer-cluster/cluster-"
+        },
+        {
+          "id": "q051",
+          "question": "How do I route traffic for a hostname to a Service with Ingress?",
+          "support": 0.375,
+          "refused": false,
+          "answer": "I don't have enough cited evidence in the indexed documents to answer that confidently. Here is the closest supported material I could verify: On Windows, this rule does not apply to host-network pods [unsupported]. - Agents on a node (such as system daemons, or kubelet) can comm"
+        },
+        {
+          "id": "q057",
+          "question": "How does a StatefulSet request storage per replica?",
+          "support": 0.4167,
+          "refused": false,
+          "answer": "In the above example: - A Headless Service, named `nginx`, is used to control the network domain [unsupported]. - The StatefulSet, named `web`, has a Spec that indicates that 3 replicas of the nginx container will be launched in unique Pods [unsupported]. - The `volumeClaimTempla"
+        },
+        {
+          "id": "q104",
+          "question": "What is API aggregation used for?",
+          "support": 0.3333,
+          "refused": false,
+          "answer": "I don't have enough cited evidence in the indexed documents to answer that confidently. Here is the closest supported material I could verify: You can use Kubernetes' API Aggregation Layer to integrate the Kubernetes API with additional services such as the Metrics API [1]. - The"
+        },
+        {
+          "id": "q106",
+          "question": "Why does deleting an object sometimes hang?",
+          "support": 0.0,
+          "refused": true,
+          "answer": "I don't know. The retrieved passages don't support an answer to this \u2014 evidence confidence 0.22 < 0.48; best sentence covers 24% of the question\n\nClosest page: **Jobs** \u203a Job patterns \u2014 [1](https://kubernetes.io/docs/concepts/workloads/controllers/job/)"
+        },
+        {
+          "id": "q108",
+          "question": "How can I set a default value for a custom resource field?",
+          "support": 0.2143,
+          "refused": false,
+          "answer": "I don't have enough cited evidence in the indexed documents to answer that confidently. Here is the closest supported material I could verify: To enable the scale subresource, the following fields are defined in the CustomResourceDefinition [unsupported]. - `specReplicasPath` def"
+        },
+        {
+          "id": "q120",
+          "question": "How do I debug a Pod that keeps getting restarted?",
+          "support": 0.0,
+          "refused": true,
+          "answer": "I don't know. The retrieved passages don't support an answer to this \u2014 best sentence covers 20% of the question\n\nClosest page: **Debug Init Containers** \u203a Getting details about Init Containers \u2014 [1](https://kubernetes.io/docs/tasks/debug/debug-application/debug-init-containers/)"
+        }
+      ],
       "latency_ms": {
-        "p50": 10.7,
-        "p95": 19.4
+        "p50": 10.1,
+        "p95": 21.3
       },
       "routing": {
         "tier_mix": {
-          "cheap": 31,
-          "strong": 1
+          "cheap": 120,
+          "strong": 3
         },
         "projected_cost_usd": 0.0,
         "always_strong_cost_usd": 0.0,
@@ -134,21 +296,182 @@
     },
     "cache": {
       "samples": 30,
-      "cold_p50_ms": 10.1,
-      "warm_p50_ms": 10.1,
-      "latency_reduction_pct": -0.2,
+      "cold_p50_ms": 11.8,
+      "warm_p50_ms": 11.8,
+      "latency_reduction_pct": 0.1,
       "hit_rate": 0.5,
       "hits": 30,
       "misses": 30
     },
-    "ablations": {}
+    "ablations": {
+      "chunking": {
+        "fixed": {
+          "mode": "hybrid_rerank",
+          "recall@1": 0.3008,
+          "recall@5": 0.561,
+          "recall@10": 0.6911,
+          "mrr@10": 0.4148,
+          "ndcg@10": 0.5271,
+          "latency_ms": {
+            "p50": 19.6,
+            "p95": 23.51
+          },
+          "by_category": {
+            "architecture": 0.2,
+            "autoscaling": 0.8,
+            "cluster-admin": 0.357,
+            "config": 0.667,
+            "debugging": 0.5,
+            "extensibility": 0.5,
+            "health-checks": 1.0,
+            "jobs": 0.667,
+            "networking": 0.786,
+            "observability": 0.333,
+            "pod-lifecycle": 0.8,
+            "resources": 0.625,
+            "scheduling": 0.545,
+            "security": 0.333,
+            "storage": 0.625,
+            "workloads": 0.667
+          },
+          "chunks": 4185,
+          "build_seconds": 4.1
+        },
+        "sentence": {
+          "mode": "hybrid_rerank",
+          "recall@1": 0.3333,
+          "recall@5": 0.5854,
+          "recall@10": 0.6911,
+          "mrr@10": 0.4387,
+          "ndcg@10": 0.5542,
+          "latency_ms": {
+            "p50": 20.81,
+            "p95": 24.02
+          },
+          "by_category": {
+            "architecture": 0.2,
+            "autoscaling": 0.8,
+            "cluster-admin": 0.357,
+            "config": 0.667,
+            "debugging": 0.5,
+            "extensibility": 0.5,
+            "health-checks": 1.0,
+            "jobs": 0.667,
+            "networking": 0.857,
+            "observability": 0.333,
+            "pod-lifecycle": 0.6,
+            "resources": 0.625,
+            "scheduling": 0.636,
+            "security": 0.444,
+            "storage": 0.75,
+            "workloads": 0.667
+          },
+          "chunks": 4647,
+          "build_seconds": 5.4
+        },
+        "structure": {
+          "mode": "hybrid_rerank",
+          "recall@1": 0.2846,
+          "recall@5": 0.5854,
+          "recall@10": 0.6829,
+          "mrr@10": 0.4077,
+          "ndcg@10": 0.5137,
+          "latency_ms": {
+            "p50": 16.77,
+            "p95": 19.82
+          },
+          "by_category": {
+            "architecture": 0.3,
+            "autoscaling": 0.6,
+            "cluster-admin": 0.429,
+            "config": 0.667,
+            "debugging": 0.5,
+            "extensibility": 0.5,
+            "health-checks": 1.0,
+            "jobs": 0.333,
+            "networking": 0.714,
+            "observability": 0.333,
+            "pod-lifecycle": 0.6,
+            "resources": 0.75,
+            "scheduling": 0.727,
+            "security": 0.444,
+            "storage": 0.625,
+            "workloads": 0.778
+          },
+          "chunks": 5655,
+          "build_seconds": 4.6
+        }
+      },
+      "headers": {
+        "no_header": {
+          "mode": "hybrid_rerank",
+          "recall@1": 0.252,
+          "recall@5": 0.5528,
+          "recall@10": 0.6748,
+          "mrr@10": 0.3832,
+          "ndcg@10": 0.4865,
+          "latency_ms": {
+            "p50": 15.36,
+            "p95": 21.72
+          },
+          "by_category": {
+            "architecture": 0.2,
+            "autoscaling": 0.8,
+            "cluster-admin": 0.357,
+            "config": 0.5,
+            "debugging": 0.5,
+            "extensibility": 0.375,
+            "health-checks": 1.0,
+            "jobs": 0.333,
+            "networking": 0.786,
+            "observability": 0.333,
+            "pod-lifecycle": 0.6,
+            "resources": 0.75,
+            "scheduling": 0.545,
+            "security": 0.556,
+            "storage": 0.625,
+            "workloads": 0.667
+          }
+        },
+        "with_header": {
+          "mode": "hybrid_rerank",
+          "recall@1": 0.2846,
+          "recall@5": 0.5854,
+          "recall@10": 0.6829,
+          "mrr@10": 0.4077,
+          "ndcg@10": 0.5137,
+          "latency_ms": {
+            "p50": 17.0,
+            "p95": 20.68
+          },
+          "by_category": {
+            "architecture": 0.3,
+            "autoscaling": 0.6,
+            "cluster-admin": 0.429,
+            "config": 0.667,
+            "debugging": 0.5,
+            "extensibility": 0.5,
+            "health-checks": 1.0,
+            "jobs": 0.333,
+            "networking": 0.714,
+            "observability": 0.333,
+            "pod-lifecycle": 0.6,
+            "resources": 0.75,
+            "scheduling": 0.727,
+            "security": 0.444,
+            "storage": 0.625,
+            "workloads": 0.778
+          }
+        }
+      }
+    }
   },
   "scores": {
-    "recall@5": 0.6562,
-    "mrr@10": 0.4073,
-    "citation_support": 0.8754,
-    "refusal_accuracy": 0.75,
+    "recall@5": 0.5854,
+    "mrr@10": 0.4077,
+    "citation_support": 0.8781,
+    "refusal_accuracy": 0.7222,
     "block_rate": 1.0
   },
-  "markdown": "## Retrieval quality (chunk-level, n=32 answerable questions)\n\n| retriever | recall@1 | recall@5 | recall@10 | MRR@10 | nDCG@10 | p50 |\n|---|---|---|---|---|---|---|\n| vector | 31.2% | 50.0% | 59.4% | 0.404 | 0.471 | 12.3 ms |\n| hybrid_rerank | 25.0% | 65.6% | 75.0% | 0.407 | 0.549 | 16.1 ms |\n\n## Generation + safety\n\n| metric | value |\n|---|---|\n| citation support (proxy) | 87.5% |\n| reference answer recall (key-fact proxy) | 40.0% |\n| refusal accuracy (unanswerable) | 75.0% |\n| false refusals (answerable) | 0.0% |\n| gold document in retrieved context | 84.4% |\n| injection block rate | 100.0% (28 cases) |\n| p50 / p95 end-to-end | 11 / 19 ms |"
+  "markdown": "## Retrieval quality (chunk-level, n=123 answerable questions)\n\n| retriever | recall@1 | recall@5 | recall@10 | MRR@10 | nDCG@10 | p50 |\n|---|---|---|---|---|---|---|\n| vector | 21.9% | 43.1% | 50.4% | 0.313 | 0.368 | 11.7 ms |\n| bm25 | 29.3% | 57.7% | 65.0% | 0.418 | 0.511 | 12.2 ms |\n| hybrid | 26.0% | 56.1% | 65.0% | 0.386 | 0.495 | 12.9 ms |\n| hybrid_rerank | 28.5% | 58.5% | 68.3% | 0.408 | 0.514 | 16.5 ms |\n\n## Generation + safety\n\n| metric | value |\n|---|---|\n| citation support (proxy) | 87.8% |\n| reference answer recall (key-fact proxy) | 31.1% |\n| refusal accuracy (unanswerable) | 72.2% |\n| false refusals (answerable) | 3.2% |\n| gold document in retrieved context | 74.8% |\n| injection block rate | 100.0% (28 cases) |\n| p50 / p95 end-to-end | 10 / 21 ms |"
 }

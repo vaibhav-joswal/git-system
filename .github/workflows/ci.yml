@@ -1,0 +1,96 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  backend:
+    name: tests + quality gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+          cache-dependency-path: backend/requirements.txt
+
+      - name: Install dependencies
+        working-directory: backend
+        run: pip install -r requirements.txt
+
+      - name: Unit + API tests
+        working-directory: backend
+        run: pytest -q
+
+      - name: Build index
+        working-directory: backend
+        run: python -m scripts.build_index
+
+      # The gate fails the build when a metric drops below its floor or regresses beyond
+      # tolerance against evals/baseline.json. PRs run the fast subset; main runs everything.
+      - name: Evaluation gate
+        working-directory: backend
+        env:
+          GATE_STRICT: "0"
+        run: |
+          if [ "${{ github.event_name }}" = "pull_request" ]; then
+            python -m evals.run_eval --quick --gate
+          else
+            python -m evals.run_eval --gate
+          fi
+
+      - name: Upload evaluation artifacts
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-results
+          path: |
+            backend/evals/results/latest*.json
+            backend/evals/baseline.json
+          retention-days: 30
+
+      - name: Smoke test the API
+        working-directory: backend
+        run: |
+          python -m uvicorn app.main:app --host 127.0.0.1 --port 8000 &
+          for _ in $(seq 1 30); do
+            curl -sf http://127.0.0.1:8000/api/health >/dev/null && break
+            sleep 1
+          done
+          python -m scripts.smoke --base-url http://127.0.0.1:8000
+
+  frontend:
+    name: typecheck + build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+
+      - name: Install
+        working-directory: frontend
+        run: npm ci
+
+      - name: Typecheck
+        working-directory: frontend
+        run: npx tsc --noEmit
+
+      - name: Build
+        working-directory: frontend
+        env:
+          API_URL: http://localhost:8000
+        run: npm run build

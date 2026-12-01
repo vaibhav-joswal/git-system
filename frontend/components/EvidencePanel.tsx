@@ -6,10 +6,10 @@ import { pct } from "@/lib/format";
 import { onCitationFocus } from "@/lib/bus";
 import { EmptyHint, Label, Meter, Pill } from "./ui";
 
-function highlight(text: string, query: string) {
+function highlight(text: string, query?: string) {
   const terms = Array.from(
     new Set(
-      query
+      (query ?? "")
         .toLowerCase()
         .replace(/[^a-z0-9\s-]/g, " ")
         .split(/\s+/)
@@ -44,7 +44,7 @@ export function EvidencePanel({
   onActive,
 }: {
   passages: Passage[];
-  query: string;
+  query?: string;
   active: number | null;
   onActive: (id: number | null) => void;
 }) {

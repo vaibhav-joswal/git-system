@@ -1,0 +1,31 @@
+# Backend deployment: Render (Docker), frontend: Vercel.
+#
+#   Render  → https://docpilot-api.onrender.com   (this file)
+#   Vercel  → https://docpilot.vercel.app         (frontend/, set API_URL to the Render URL)
+#
+# Deploy with: Dashboard → New → Blueprint → this repository.
+services:
+  - type: web
+    name: docpilot-api
+    runtime: docker
+    dockerfilePath: ./backend/Dockerfile
+    dockerContext: .
+    plan: free
+    region: oregon
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: LLM_PROVIDER
+        value: offline            # set to "openai" + OPENAI_API_KEY for hosted synthesis
+      - key: EMBEDDING_PROVIDER
+        value: hashing            # set to "openai" for real dense embeddings
+      - key: CORS_ORIGINS
+        value: https://docpilot.vercel.app,https://*.vercel.app,http://localhost:3000
+      - key: SEMANTIC_CACHE_THRESHOLD
+        value: "0.75"
+      - key: LATENCY_SLO_MS
+        value: "2500"
+      - key: TRACE_DIR
+        value: /tmp/docpilot-traces   # ephemeral disk on the free plan
+      - key: OPENAI_API_KEY
+        sync: false              # set in the dashboard; never committed
